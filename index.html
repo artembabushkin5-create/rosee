@@ -57,7 +57,7 @@ canvas {
     bottom: 3%;
     left: 4%;
     width: 92%;
-    height: 185px;
+    height: 195px;
     background: rgba(12, 10, 16, 0.96);
     border: 1px solid #573041;
     border-radius: 13px;
@@ -89,8 +89,8 @@ canvas {
 pre {
     margin: 10px;
     color: #c7b6c4;
-    font-size: 11px;
-    line-height: 1.65;
+    font-size: 9px;
+    line-height: 1.25;
     white-space: pre;
 }
 
@@ -166,7 +166,7 @@ function createRose() {
 
     for (let layer = 0; layer < 9; layer++) {
 
-        const count = 320;
+        const count = 120;
         const radius = 25 + layer * 12;
 
         for (let i = 0; i < count; i++) {
@@ -255,7 +255,7 @@ function draw() {
 
     // Свечение
 
-    ctx.shadowBlur = 18;
+    ctx.shadowBlur = 0;
     ctx.shadowColor = "#ff174f";
 
     const sorted = [...particles].sort(

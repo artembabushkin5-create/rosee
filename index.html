@@ -1,0 +1,322 @@
+[27.12.2026 14:54] ꪉꪊꪉꪑꪋꪩꫀꪗ: <!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для тебя 🌹</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    background: radial-gradient(ellipse at center, #35101e 0%, #17080f 65%, #090509 100%);
+    color: white;
+    font-family: monospace;
+}
+
+canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.title {
+    position: absolute;
+    top: 7%;
+    width: 100%;
+    text-align: center;
+    color: #f2c5d5;
+    font-size: 23px;
+    letter-spacing: 5px;
+    text-shadow: 0 0 15px #ff285e;
+    z-index: 2;
+}
+
+.subtitle {
+    position: absolute;
+    top: 13%;
+    width: 100%;
+    text-align: center;
+    color: #a8798c;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.code-window {
+    position: absolute;
+    bottom: 3%;
+    left: 4%;
+    width: 92%;
+    height: 185px;
+    background: rgba(12, 10, 16, 0.96);
+    border: 1px solid #573041;
+    border-radius: 13px;
+    overflow: hidden;
+    box-shadow: 0 0 25px #000;
+    z-index: 3;
+}
+
+.topbar {
+    height: 37px;
+    padding: 10px;
+    color: #aaa;
+    border-bottom: 1px solid #38232d;
+    font-size: 12px;
+}
+
+.dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-right: 6px;
+}
+
+.red { background: #ff5555; }
+.yellow { background: #ffbd44; }
+.green { background: #44c767; }
+
+pre {
+    margin: 10px;
+    color: #c7b6c4;
+    font-size: 11px;
+    line-height: 1.65;
+    white-space: pre;
+}
+
+.pink { color: #ed789e; }
+.blue { color: #85b9ed; }
+.orange { color: #e5a36c; }
+
+</style>
+</head>
+
+<body>
+
+<div class="title">для тебя</div>
+<div class="subtitle">A LITTLE PIECE OF BEAUTY</div>
+
+<canvas id="rose"></canvas>
+
+<div class="code-window">
+    <div class="topbar">
+        <span class="dot red"></span>
+        <span class="dot yellow"></span>
+        <span class="dot green"></span>
+        &nbsp; rose.py — main()
+    </div>
+
+<pre>
+<span class="pink">def</span> <span class="blue">create_rose</span>():
+    petals = create_petals()
+    light = <span class="orange">glow</span>("red")
+
+    <span class="pink">for</span> petal <span class="pink">in</span> petals:
+        petal.rotate(time)
+        draw(petal, light)
+
+    <span class="pink">return</span> "для тебя 🌹"
+
+<span class="blue">while</span> True:
+    create_rose()
+</pre>
+</div>
+
+<script>
+
+const canvas = document.getElementById("rose");
+const ctx = canvas.getContext("2d");
+
+let W, H;
+let rotation = 0;
+let particles = [];
+let stars = [];
+
+const chars = "0123456789abcdefアイウエオ";
+
+function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    W = window.innerWidth;
+    H = window.innerHeight;
+
+    canvas.width = W * dpr;
+    canvas.height = H * dpr;
+
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+
+window.addEventListener("resize", resize);
+resize();
+
+// Создание розы
+
+function createRose() {
+    particles = [];
+
+    for (let layer = 0; layer < 9; layer++) {
+
+        const count = 320;
+        const radius = 25 + layer * 12;
+
+        for (let i = 0; i < count; i++) {
+
+            const angle = Math.random() * Math.PI * 2;
+            const r = Math.sqrt(Math.random());
+
+            const petal = 1 + 0.35 *
+                Math.sin(angle * 5 + layer * 0.8);
+
+            const x = Math.cos(angle) * radius * r * petal;
+            const y = Math.sin(angle) * radius * r * petal * 0.8;
+
+            particles.push({
+                x,
+                y,
+                z: layer,
+                char: chars[Math.floor(Math.random() * chars.length)],
+                size: 5 + Math.random() * 3,
+                brightness: 0.4 + Math.random() * 0.6
+            });
+        }
+    }
+
+    // Центр розы
+
+    for (let i = 0; i < 500; i++) {
+
+        const angle = i * 0.13;
+        const radius = 2 + i * 0.085;
+[27.12.2026 14:42] ꪉꪊꪉꪑꪋꪩꫀꪗ: particles.push({
+            x: Math.cos(angle) * radius,
+            y: Math.sin(angle) * radius,
+            z: 10,
+            char: chars[Math.floor(Math.random() * chars.length)],
+            size: 5,
+            brightness: 0.9
+        });
+    }
+}
+
+createRose();
+
+// Фоновые частицы
+
+function createStars() {
+
+    stars = [];
+
+    for (let i = 0; i < 65; i++) {
+
+        stars.push({
+            x: Math.random(),
+            y: Math.random(),
+            size: 1 + Math.random() * 2,
+            speed: 0.2 + Math.random() * 0.6
+        });
+    }
+}
+
+createStars();
+
+// Отрисовка
+
+function draw() {
+
+    ctx.clearRect(0, 0, W, H);
+
+    const cx = W / 2;
+    const cy = H * 0.40;
+
+    rotation += 0.012;
+
+    // Масштаб под телефон
+
+    const scale = Math.min(W / 430, H / 650, 1.25) * 1.25;
+
+    ctx.save();
+
+    ctx.translate(cx, cy);
+    ctx.scale(scale, scale);
+
+    // Вращение
+
+    ctx.rotate(rotation * 0.5);
+
+    // Свечение
+
+    ctx.shadowBlur = 18;
+    ctx.shadowColor = "#ff174f";
+
+    const sorted = [...particles].sort(
+        (a, b) => a.z - b.z
+    );
+
+    for (const p of sorted) {
+
+        const depth = Math.sin(rotation + p.z * 0.35);
+
+        const x = p.x * (1 + depth * 0.12);
+        const y = p.y * (1 + depth * 0.12);
+
+        ctx.globalAlpha = p.brightness;
+
+        ctx.fillStyle = p.brightness > 0.8
+            ? "#ffd5e2"
+            : "#ff315c";
+
+        ctx.font = ${p.size}px monospace;
+
+        ctx.fillText(p.char, x, y);
+    }
+
+    ctx.restore();
+
+    ctx.globalAlpha = 1;
+    ctx.shadowBlur = 0;
+
+    // Летающие частицы
+
+    for (const s of stars) {
+
+        s.y -= s.speed * 0.0005;
+
+        if (s.y < 0) {
+            s.y = 1;
+            s.x = Math.random();
+        }
+
+        const x = s.x * W;
+        const y = s.y * H;
+
+        ctx.beginPath();
+        ctx.arc(x, y, s.size, 0, Math.PI * 2);
+
+        ctx.fillStyle = "#ff5278";
+        ctx.shadowBlur = 12;
+        ctx.shadowColor = "#ff174f";
+
+        ctx.fill();
+    }
+
+    ctx.shadowBlur = 0;
+
+    requestAnimationFrame(draw);
+}
+
+draw();
+
+</script>
+
+</body>
+</html>
